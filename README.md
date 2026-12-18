@@ -225,15 +225,31 @@ at the DIFOP call site, so factory calibration data from DIFOP is still parsed f
     lidar_type_override: "c16_3"   # c16_3 / C16 / c32_3 / C32  ("" = auto-detect)
 ```
 
+### Before Build
+```
+sudo nmcli con add type ethernet \
+  con-name LslidarC16 \
+  ifname enp12s0 \ # change depending upon your computer
+  ipv4.method manual \
+  ipv4.addresses 192.168.1.102/24 \
+  ipv4.never-default yes \
+  ipv6.method ignore
+```
+
 ### Build
 
 ```bash
 cd ~/Documents/lslidar_c16_ros2
 source /opt/ros/humble/setup.bash
+colcon build --packages-select lslidar_msgs --cmake-args -DCMAKE_BUILD_TYPE=Release
+# First build the msgs package then driver
 colcon build --packages-select lslidar_driver --cmake-args -DCMAKE_BUILD_TYPE=Release
 source install/setup.bash
 ```
+**IMPORTANT POINT **
 
+if ros2 flavor is besides humble/foxy, then edit the launch file
+of lslidar_driver. Otherwise error will arise
 ---
 
 ## Verification
